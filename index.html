@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+< lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JARVIS AI</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #050b16;
+  color: #00d9ff;
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.container {
+  width: 90%;
+  max-width: 450px;
+}
+
+h1 {
+  font-size: 34px;
+  letter-spacing: 8px;
+  text-shadow: 0 0 20px #00d9ff;
+}
+
+.subtitle {
+  color: #8298ac;
+  margin-top: 12px;
+  letter-spacing: 3px;
+}
+
+.circle {
+  width: 210px;
+  height: 210px;
+  border: 3px solid #00d9ff;
+  border-radius: 50%;
+  margin: 55px auto 35px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 25px #00d9ff,
+              inset 0 0 25px #007bff;
+  animation: pulse 2s infinite;
+}
+
+.circle span {
+  font-size: 65px;
+}
+
+@keyframes pulse {
+  50% {
+    box-shadow: 0 0 55px #00d9ff,
+    inset 0 0 40px #007bff;
+  }
+}
+
+#status {
+  color: #8ba6bd;
+  margin: 20px;
+}
+
+button {
+  background: #00c8ef;
+  color: #00121d;
+  border: none;
+  padding: 17px 35px;
+  border-radius: 30px;
+  font-size: 17px;
+  font-weight: bold;
+  margin-top: 15px;
+}
+
+#response {
+  margin-top: 30px;
+  color: white;
+  line-height: 1.7;
+  min-height: 50px;
+}
+
+.footer {
+  margin-top: 50px;
+  color: #45677c;
+  font-size: 12px;
+}
+</style>
+</head>
+
+<>
+<div class="container">
+
+<h1>J.A.R.V.I.S</h1>
+<p class="subtitle">PERSONAL AI ASSISTANT</p>
+
+<div class="circle">
+<span>◉</span>
+</div>
+
+<p id="status">SYSTEM ONLINE</p>
+
+<button onclick="startListening()">
+🎙️ TALK TO JARVIS
+</button>
+
+<div id="response">
+Hello! I am JARVIS. How can I help you?
+</div>
+
+<div class="footer">
+POWERED BY AI TECHNOLOGY
+</div>
+
+</divscript><script>
+function startListening() {
+  const status = document.getElementById("status");
+  const response = document.getElementById("response");
+
+  const SpeechRecognition =
+    window.SpeechRecognition ||
+    window.webkitSpeechRecognition;
+
+  if (!SpeechRecognition) {
+    status.innerText = "VOICE NOT SUPPORTED";
+    response.innerText =
+      "Please use a supported browser.";
+    return;
+  }
+
+  const recognition = new SpeechRecognition();
+
+  recognition.lang = "bn-BD";
+  recognition.continuous = false;
+  recognition.interimResults = false;
+
+  status.innerText = "LISTENING...";
+
+  recognition.onresult = function(event) {
+    const message =
+      event.results[0][0].transcript;
+
+    response.innerText = "You said: " + message;
+    status.innerText = "SYSTEM ONLINE";
+
+    const speech = new SpeechSynthesisUtterance(
+      "আপনার কথা শুনেছি। " + message
+    );
+
+    speech.lang = "bn-BD";
+    window.speechSynthesis.speak(speech);
+  };
+
+  recognition.onerror = function(event) {
+    status.innerText = "ERROR: " + event.error;
+    response.innerText = "Voice error: " + event.error;
+  };
+
+  recognition.onend = function() {
+    if (status.innerText === "LISTENING...") {
+      status.innerText = "SYSTEM ONLINE";
+    }
+  };
+
+  try {
+    recognition.start();
+  } catch (error) {
+    status.innerText = "PLEASE TRY AGAIN";
+    response.innerText = error.message;
+  }
+}
+</script>
+
+</body>
+</html>
